@@ -10,19 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F5F0E7;              /* Marfil */
-      --surface: #FFFFFF;         /* Tarjetas limpias */
-      --surface-soft: #EDE6D8;    /* Marfil más profundo para alternar bloques */
-      --navy: #071D35;            /* Azul ASAGROP */
-      --blue-tech: #1D5A85;       /* Azul técnico */
-      --sun: #E99A18;             /* Sol */
-      --earth: #C65424;           /* Tierra */
-      --plant: #879247;           /* Planta */
+      --bg: #F7F3EA;
+      --surface: #FFFFFF;
+      --surface-soft: #EEE7D8;
+      --navy: #071D35;
+      --blue-tech: #1D5A85;
+      --sun: #E99A18;
+      --earth: #C65424;
+      --plant: #879247;
       --text: #071D35;
       --muted: #465462;
       --border: #DDD3C2;
-      --radius: 14px;
-      --shadow: 0 10px 28px rgba(7, 29, 53, 0.07);
+      --radius: 18px;
+      --shadow: 0 16px 40px rgba(7, 29, 53, 0.09);
     }
 
     *, *::before, *::after {
@@ -40,6 +40,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, h4 {
@@ -72,16 +73,16 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 240, 231, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(247, 243, 234, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221, 211, 194, 0.9);
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
+      min-height: 84px;
       gap: 16px;
     }
 
@@ -92,7 +93,7 @@
     }
 
     .brand img {
-      height: 44px;
+      height: 50px;
       width: auto;
       display: block;
     }
@@ -105,6 +106,7 @@
     }
 
     .nav-links a {
+      position: relative;
       text-decoration: none;
       color: var(--muted);
       font-weight: 600;
@@ -112,8 +114,23 @@
       transition: color 0.2s ease;
     }
 
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 2px;
+      background: var(--earth);
+      transition: right 0.2s ease;
+    }
+
     .nav-links a:hover {
       color: var(--navy);
+    }
+
+    .nav-links a:hover::after {
+      right: 0;
     }
 
     .btn {
@@ -121,8 +138,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
@@ -161,23 +178,45 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 56px;
+      position: relative;
+      padding: 82px 0 72px;
       background:
-        radial-gradient(circle at 88% 15%, rgba(233, 154, 24, 0.14), transparent 42%),
-        radial-gradient(circle at 12% 85%, rgba(135, 146, 71, 0.12), transparent 40%),
-        var(--bg);
+        linear-gradient(115deg, rgba(247, 243, 234, 0.98) 0%, rgba(247, 243, 234, 0.92) 58%, rgba(238, 231, 216, 0.72) 100%),
+        radial-gradient(circle at 88% 15%, rgba(233, 154, 24, 0.18), transparent 42%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -170px;
+      bottom: -240px;
+      border: 52px solid rgba(135, 146, 71, 0.10);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: 7%;
+      top: -170px;
+      border: 38px solid rgba(198, 84, 36, 0.07);
+      border-radius: 50%;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.72fr);
+      gap: 52px;
     }
 
     .eyebrow {
       display: inline-block;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.86);
       color: var(--blue-tech);
       border: 1px solid var(--border);
       font-weight: 600;
@@ -185,20 +224,21 @@
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(7, 29, 53, 0.04);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      max-width: 760px;
+      font-size: clamp(2.25rem, 5vw, 4rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.04em;
       margin-bottom: 16px;
     }
 
     .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       margin-bottom: 24px;
-      max-width: 60ch;
+      max-width: 62ch;
     }
 
     .hero-actions {
@@ -208,12 +248,27 @@
     }
 
     .hero-card {
+      position: relative;
+      z-index: 1;
       background: var(--navy);
       color: #FFFFFF;
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 30px;
       box-shadow: var(--shadow);
-      border-top: 4px solid var(--sun);
+      border-top-width: 6px;
+      transform: rotate(1deg);
+    }
+
+    .hero-card::after {
+      content: 'ASAGROP';
+      position: absolute;
+      right: 24px;
+      bottom: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.20);
     }
 
     .hero-stat {
@@ -245,12 +300,11 @@
 
     /* Sections */
     section {
-      padding: 64px 0;
+      padding: 76px 0;
     }
 
     .section-head {
-      max-width: 660px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
 
     .section-head .tag {
@@ -267,6 +321,7 @@
       font-size: clamp(1.6rem, 3vw, 2.25rem);
       font-weight: 700;
       margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }
 
     .section-head p {
@@ -276,8 +331,8 @@
     /* Services */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
     }
 
     .card {
@@ -290,14 +345,18 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .cards-grid .card:nth-child(3n+2) {
-      border-top-color: var(--sun);
+    .cards-grid .card:nth-child(4) {
+      grid-column: 2 / span 2;
     }
 
-    .cards-grid .card:nth-child(3n) {
-      border-top-color: var(--plant);
+    .cards-grid .card:hover,
+    .pillars-grid .card:hover,
+    .step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(7, 29, 53, 0.11);
     }
 
     .card-num {
@@ -319,8 +378,11 @@
     /* Trayectoria */
     .trayectoria-bg {
       background: var(--surface-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-top: 1px solid rgba(221, 211, 194, 0.72);
+      border-bottom: 1px solid rgba(221, 211, 194, 0.72);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.30), transparent 50%),
+        var(--surface-soft);
     }
 
     .pillars-grid {
@@ -345,6 +407,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      min-height: 30px;
+    }
+
+    details.credenciales[open] summary span:last-child {
+      transform: rotate(45deg);
+    }
+
+    details.credenciales summary span:last-child {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      transition: transform 0.2s ease;
     }
 
     details.credenciales .detalles-body {
@@ -383,6 +460,7 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .step-badge {
@@ -465,22 +543,16 @@
     .field input,
     .field select,
     .field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid #C8BFA9;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: var(--bg);
-      color: var(--text);
+      background: #FBF9F4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: 2px solid rgba(29, 90, 133, 0.25);
-      border-color: var(--blue-tech);
-      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(29, 90, 133, 0.10);
     }
 
     .form-status {
@@ -492,9 +564,7 @@
     /* Footer */
     footer {
       background: var(--navy);
-      color: rgba(255, 255, 255, 0.85);
-      padding: 32px 0 42px;
-      font-size: 0.9rem;
+      padding: 38px 0 46px;
     }
 
     .footer-inner {
@@ -506,10 +576,8 @@
     }
 
     .footer-brand img {
-      height: 36px;
-      width: auto;
-      display: block;
-      margin-bottom: 8px;
+      height: 42px;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
     }
 
     .footer-motto {
@@ -534,7 +602,7 @@
       font-size: 0.92rem;
       padding: 12px 18px;
       border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(30, 168, 83, 0.35);
+      box-shadow: 0 12px 28px rgba(30, 168, 83, 0.32);
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
@@ -544,6 +612,18 @@
     }
 
     @media (max-width: 900px) {
+      .nav {
+        min-height: 76px;
+      }
+
+      .brand img {
+        height: 44px;
+      }
+
+      .hero {
+        padding: 56px 0;
+      }
+
       .hero-grid,
       .cards-grid,
       .pillars-grid,
@@ -553,12 +633,37 @@
         grid-template-columns: 1fr;
       }
 
-      .nav-links {
-        display: none;
+      .cards-grid .card,
+      .cards-grid .card:nth-child(4) {
+        grid-column: auto;
+      }
+
+      .hero-card {
+        transform: none;
       }
     }
 
     @media (max-width: 600px) {
+      section {
+        padding: 58px 0;
+      }
+
+      .brand img {
+        height: 38px;
+      }
+
+      .nav .btn-primary {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
       .form-row {
         grid-template-columns: 1fr;
       }
