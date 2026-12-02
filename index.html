@@ -33,6 +33,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -41,6 +42,7 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      width: 100%;
     }
 
     h1, h2, h3, h4 {
@@ -73,9 +75,10 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(245, 240, 231, 0.94);
+      background: rgba(245, 240, 231, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      width: 100%;
     }
 
     .nav {
@@ -83,17 +86,20 @@
       align-items: center;
       justify-content: space-between;
       min-height: 76px;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       text-decoration: none;
+      min-width: 0;
+      flex-shrink: 1;
     }
 
     .brand img {
       height: 44px;
+      max-width: 100%;
       width: auto;
       display: block;
     }
@@ -130,6 +136,7 @@
       border: none;
       cursor: pointer;
       transition: all 0.2s ease;
+      max-width: 100%;
     }
 
     .btn-primary {
@@ -291,6 +298,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .service-card:nth-child(2) {
@@ -377,6 +385,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: 0;
     }
 
     .pillars-grid .card:nth-child(2) {
@@ -411,6 +420,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     details.credenciales .detalles-body {
@@ -449,6 +459,7 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .step-badge {
@@ -492,6 +503,7 @@
       border-radius: var(--radius);
       padding: 26px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .contact-info-list {
@@ -520,6 +532,7 @@
       flex-direction: column;
       gap: 6px;
       margin-bottom: 14px;
+      min-width: 0;
     }
 
     .field label {
@@ -532,6 +545,7 @@
     .field select,
     .field textarea {
       width: 100%;
+      max-width: 100%;
       padding: 11px 13px;
       border-radius: 10px;
       border: 1px solid #C8BFA9;
@@ -558,9 +572,17 @@
     /* Footer */
     footer {
       background: var(--navy);
-      color: rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
       padding: 32px 0 42px;
       font-size: 0.9rem;
+    }
+
+    footer,
+    footer a,
+    .footer-contact {
+      color: #FFFFFF;
+      text-decoration: none;
+      overflow-wrap: anywhere;
     }
 
     .footer-inner {
@@ -573,6 +595,7 @@
 
     .footer-brand img {
       height: 36px;
+      max-width: 100%;
       width: auto;
       display: block;
       margin-bottom: 8px;
@@ -584,11 +607,28 @@
       font-size: 0.86rem;
     }
 
+    .footer-contact {
+      color: #FFFFFF;
+      line-height: 1.8;
+    }
+
+    .footer-contact .footer-phone {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .footer-contact .footer-phone:visited,
+    .footer-contact .footer-phone:hover {
+      color: #FFFFFF;
+    }
+
     /* Botón flotante WhatsApp */
     .wa-float {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      right: 18px;
+      bottom: 18px;
       z-index: 60;
       display: inline-flex;
       align-items: center;
@@ -610,6 +650,34 @@
     }
 
     @media (max-width: 900px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav {
+        min-height: 68px;
+        gap: 10px;
+      }
+
+      .brand img {
+        height: 36px;
+      }
+
+      .nav .btn {
+        padding: 9px 13px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .hero {
+        padding: 40px 0 44px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
       .hero-grid,
       .services-grid,
       .pillars-grid,
@@ -617,6 +685,16 @@
       .contact-grid,
       details.credenciales .detalles-body {
         grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .service-card,
+      .card,
+      .step,
+      .contact-box,
+      .form-card,
+      .hero-card {
+        padding: 20px;
       }
 
       .service-card:nth-child(5) {
@@ -628,9 +706,39 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 480px) {
+      .nav .btn {
+        display: none;
+      }
+
+      .brand img {
+        height: 34px;
+      }
+
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
       .form-row {
         grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-contact {
+        width: 100%;
+        font-size: 0.82rem;
       }
 
       .wa-float span {
@@ -638,7 +746,10 @@
       }
 
       .wa-float {
-        padding: 14px;
+        width: 48px;
+        height: 48px;
+        justify-content: center;
+        padding: 0;
         border-radius: 50%;
       }
     }
@@ -881,6 +992,9 @@
         <div class="contact-grid">
           <div class="contact-box">
             <h3>Canales directos</h3>
+            <p style="color: var(--muted); font-size: 0.94rem; margin-top: 6px;">
+              Atención para consultas de proyectos, riego, tasaciones y asesoría técnica.
+            </p>
             <ul class="contact-info-list">
               <li>
                 <strong>WhatsApp / Teléfono</strong>
@@ -890,7 +1004,6 @@
                 <strong>Correo de contacto</strong>
                 contacto@asagrop.cl
               </li>
-
             </ul>
           </div>
 
@@ -948,8 +1061,8 @@
         <img src="img/02_ASAGROP_horizontal_blanco_transparente.png" alt="ASAGROP" />
         <div class="footer-motto">Territorio. Conocimiento. Crecimiento.</div>
       </div>
-      <div>
-        +56 9 9015 5864 · contacto@asagrop.cl · rodrigo@asagrop.cl
+      <div class="footer-contact">
+        <a class="footer-phone" href="tel:+56990155864">+56 9 9015 5864</a> · contacto@asagrop.cl · rodrigo@asagrop.cl
       </div>
     </div>
   </footer>
