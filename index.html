@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asesoría Agropecuaria | Sembrando Futuro Verde</title>
+  <title>ASAGROP · Asesoría Agropecuaria | Territorio. Conocimiento. Crecimiento.</title>
   <meta name="description" content="Soluciones técnicas, proyectos de inversión y riego, tasaciones y asesoría agropecuaria con más de 50 años de experiencia." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f8f5;
-      --surface: #ffffff;
-      --surface-soft: #eef2ea;
-      --text: #1b241d;
-      --muted: #526056;
-      --primary: #1f5c3a;
-      --primary-hover: #16452b;
-      --accent: #9c5a2b;
-      --border: #dfe6dc;
+      --bg: #F5F0E7;              /* Marfil */
+      --surface: #FFFFFF;         /* Tarjetas limpias */
+      --surface-soft: #EDE6D8;    /* Marfil más profundo para alternar bloques */
+      --navy: #071D35;            /* Azul ASAGROP */
+      --blue-tech: #1D5A85;       /* Azul técnico */
+      --sun: #E99A18;             /* Sol */
+      --earth: #C65424;           /* Tierra */
+      --plant: #879247;           /* Planta */
+      --text: #071D35;
+      --muted: #465462;
+      --border: #DDD3C2;
       --radius: 14px;
-      --shadow: 0 8px 24px rgba(27, 36, 29, 0.06);
+      --shadow: 0 10px 28px rgba(7, 29, 53, 0.07);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -34,16 +36,16 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
-    h1, h2, h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.2;
-      color: var(--text);
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'DejaVu Sans', sans-serif;
+      line-height: 1.18;
+      color: var(--navy);
     }
 
     .container {
@@ -53,12 +55,24 @@
       padding: 0 20px;
     }
 
+    /* Franja de 4 colores del isotipo ASAGROP */
+    .brand-stripe {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 5px;
+      width: 100%;
+    }
+    .brand-stripe span:nth-child(1) { background: var(--navy); }
+    .brand-stripe span:nth-child(2) { background: var(--sun); }
+    .brand-stripe span:nth-child(3) { background: var(--earth); }
+    .brand-stripe span:nth-child(4) { background: var(--plant); }
+
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(247, 248, 245, 0.92);
+      background: rgba(245, 240, 231, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -67,27 +81,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      min-height: 76px;
       gap: 16px;
     }
 
     .brand {
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
-      color: var(--text);
     }
 
-    .brand strong {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-
-    .brand span {
-      font-size: 0.78rem;
-      color: var(--primary);
-      font-weight: 600;
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
     }
 
     .nav-links {
@@ -100,12 +107,13 @@
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-weight: 500;
-      font-size: 0.95rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: var(--navy);
     }
 
     .btn {
@@ -124,18 +132,27 @@
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--blue-tech);
+    }
+
+    .btn-accent {
+      background: var(--earth);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: #ab451a;
     }
 
     .btn-outline {
       background: transparent;
-      color: var(--primary);
-      border: 1px solid var(--primary);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
     }
 
     .btn-outline:hover {
@@ -144,7 +161,11 @@
 
     /* Hero */
     .hero {
-      padding: 68px 0 56px;
+      padding: 64px 0 56px;
+      background:
+        radial-gradient(circle at 88% 15%, rgba(233, 154, 24, 0.14), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(135, 146, 71, 0.12), transparent 40%),
+        var(--bg);
     }
 
     .hero-grid {
@@ -156,17 +177,20 @@
 
     .eyebrow {
       display: inline-block;
-      background: var(--surface-soft);
-      color: var(--primary);
+      background: var(--surface);
+      color: var(--blue-tech);
+      border: 1px solid var(--border);
       font-weight: 600;
-      font-size: 0.85rem;
-      padding: 6px 12px;
+      font-size: 0.84rem;
+      padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
 
     .hero h1 {
       font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 16px;
     }
 
@@ -184,37 +208,38 @@
     }
 
     .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--navy);
+      color: #FFFFFF;
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow);
+      border-top: 4px solid var(--sun);
     }
 
     .hero-stat {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--primary);
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--sun);
     }
 
     .hero-card p {
       margin: 8px 0 18px;
       font-size: 0.95rem;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .mini-list {
       list-style: none;
       display: grid;
       gap: 10px;
-      font-size: 0.9rem;
-      color: var(--text);
+      font-size: 0.92rem;
+      color: #FFFFFF;
     }
 
     .mini-list li::before {
       content: "✓ ";
-      color: var(--primary);
+      color: var(--plant);
       font-weight: 700;
     }
 
@@ -229,17 +254,18 @@
     }
 
     .section-head .tag {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
+      color: var(--earth);
+      font-weight: 700;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       display: block;
       margin-bottom: 8px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
@@ -257,6 +283,7 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--blue-tech);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
@@ -265,10 +292,19 @@
       gap: 10px;
     }
 
+    .cards-grid .card:nth-child(3n+2) {
+      border-top-color: var(--sun);
+    }
+
+    .cards-grid .card:nth-child(3n) {
+      border-top-color: var(--plant);
+    }
+
     .card-num {
-      font-size: 0.82rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--earth);
     }
 
     .card h3 {
@@ -304,7 +340,7 @@
     details.credenciales summary {
       cursor: pointer;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--navy);
       list-style: none;
       display: flex;
       align-items: center;
@@ -323,7 +359,7 @@
     }
 
     details.credenciales h4 {
-      color: var(--text);
+      color: var(--navy);
       margin-bottom: 8px;
       font-size: 0.98rem;
     }
@@ -346,14 +382,16 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
+      box-shadow: var(--shadow);
     }
 
     .step-badge {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--navy);
       background: var(--surface-soft);
+      border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -370,6 +408,11 @@
     }
 
     /* Contacto */
+    .contact-bg {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
@@ -396,7 +439,7 @@
 
     .contact-info-list strong {
       display: block;
-      color: var(--text);
+      color: var(--navy);
       font-size: 0.85rem;
     }
 
@@ -416,6 +459,7 @@
     .field label {
       font-size: 0.88rem;
       font-weight: 600;
+      color: var(--navy);
     }
 
     .field input,
@@ -424,18 +468,19 @@
       width: 100%;
       padding: 11px 13px;
       border-radius: 10px;
-      border: 1px solid #cbd5c7;
+      border: 1px solid #C8BFA9;
       font-family: inherit;
       font-size: 0.95rem;
-      background: #fff;
+      background: var(--bg);
       color: var(--text);
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: 2px solid rgba(31, 92, 58, 0.25);
-      border-color: var(--primary);
+      outline: 2px solid rgba(29, 90, 133, 0.25);
+      border-color: var(--blue-tech);
+      background: #FFFFFF;
     }
 
     .form-status {
@@ -446,17 +491,31 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
-      color: var(--muted);
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 32px 0 42px;
       font-size: 0.9rem;
     }
 
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
+    }
+
+    .footer-brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-motto {
+      color: var(--sun);
+      font-weight: 600;
+      font-size: 0.86rem;
     }
 
     /* Botón flotante WhatsApp */
@@ -517,11 +576,14 @@
 </head>
 <body>
 
+  <div class="brand-stripe" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
   <header>
     <div class="container nav">
-      <a href="#" class="brand">
-        <strong>Asesoría Agropecuaria</strong>
-        <span>Sembrando Futuro Verde</span>
+      <a href="#" class="brand" aria-label="ASAGROP · Inicio">
+        <img src="img/03_ASAGROP_horizontal_color_transparente.png" alt="ASAGROP Asesoría Agropecuaria" />
       </a>
       <ul class="nav-links">
         <li><a href="#servicios">Servicios</a></li>
@@ -538,13 +600,13 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Asesoría Técnica · Riego · Proyectos · Tasaciones</span>
+          <span class="eyebrow">Territorio. Conocimiento. Crecimiento.</span>
           <h1>Decisiones agropecuarias claras para producir mejor y con mayor rentabilidad.</h1>
           <p>
             Acompañamos a productores agrícolas, ganaderos y empresas del rubro con criterio técnico en terreno, formulación de proyectos y gestión de financiamiento.
           </p>
           <div class="hero-actions">
-            <a href="#contacto" class="btn btn-primary">Solicitar evaluación</a>
+            <a href="#contacto" class="btn btn-accent">Solicitar evaluación</a>
             <a href="#servicios" class="btn btn-outline">Ver servicios</a>
           </div>
         </div>
@@ -714,7 +776,7 @@
     </section>
 
     <!-- Contacto -->
-    <section id="contacto">
+    <section id="contacto" class="contact-bg">
       <div class="container">
         <div class="section-head">
           <span class="tag">Contacto</span>
@@ -794,8 +856,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>
-        <strong>Asesoría Agropecuaria</strong> — Sembrando Futuro Verde
+      <div class="footer-brand">
+        <img src="img/02_ASAGROP_horizontal_blanco_transparente.png" alt="ASAGROP" />
+        <div class="footer-motto">Territorio. Conocimiento. Crecimiento.</div>
       </div>
       <div>
         +56 9 9015 5864 · contacto@asagrop.cl · rodrigo@asagrop.cl
@@ -823,7 +886,7 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       statusEl.textContent = 'Enviando consulta...';
-      statusEl.style.color = '#526056';
+      statusEl.style.color = '#465462';
 
       const payload = {
         nombre: form.nombre.value.trim(),
@@ -847,11 +910,11 @@
         }
 
         statusEl.textContent = 'Consulta enviada correctamente. Te responderemos a la brevedad.';
-        statusEl.style.color = '#1f5c3a';
+        statusEl.style.color = '#879247';
         form.reset();
       } catch (err) {
         statusEl.textContent = err.message || 'Ocurrió un error al enviar. Intenta nuevamente o escríbenos por WhatsApp.';
-        statusEl.style.color = '#9c2b2b';
+        statusEl.style.color = '#C65424';
       }
     });
   </script>
